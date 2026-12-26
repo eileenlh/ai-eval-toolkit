@@ -2,7 +2,9 @@ cff-version: 1.2.0
 message: "If you use this toolkit, please cite the version or commit you consulted."
 title: "LAEF Toolkit: The AI Reality Check"
 authors:
-  - name: "eileenlh"
+  - given-names: Eileen
+    family-names: Han
 repository-code: "https://github.com/eileenlh/ai-eval-toolkit"
+version: 0.1.0
 type: software
 abstract: "Instructional resources for evaluating AI-generated research outputs using the Layered AI Evaluation Framework (LAEF)."
