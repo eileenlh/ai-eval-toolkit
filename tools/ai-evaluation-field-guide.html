@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Three practical checks for AI-generated claims, citations, and search strategies.">
+<meta name="theme-color" content="#f8f6ef">
+<title>AI Evaluation Field Guide | LAEF 3.0</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #202923;
+  --muted: #47564c;
+  --paper: #f8f6ef;
+  --line: #d6dbcf;
+  --green: #194536;
+  --soft: #e9efe3;
+  --cream: #fffdf6;
+  --serif: "Instrument Serif", Georgia, serif;
+  --sans: "Inter", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1rem; }
+body { margin: 0; font-family: var(--sans); background: var(--paper); color: var(--ink); line-height: 1.6; }
+a { color: var(--green); text-underline-offset: .22em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid #a45521; outline-offset: 4px; }
+.skip { position: absolute; top: .5rem; left: .75rem; z-index: 3; background: var(--cream); padding: .5rem; transform: translateY(-200%); }
+.skip:focus { transform: none; }
+.wrap { width: min(1120px, calc(100% - 5rem)); margin-inline: auto; }
+.top { border-bottom: 1px solid var(--line); }
+.top-inner, .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 72px; }
+.brand { display: inline-flex; align-items: center; gap: .75rem; font-weight: 750; color: var(--ink); text-decoration: none; }
+.mark { display: grid; gap: 3px; width: 24px; }
+.mark i { display: block; height: 3px; background: var(--green); border-radius: 1px; }
+.mark i:nth-child(2) { width: 75%; }
+.mark i:nth-child(3) { width: 50%; }
+nav { display: flex; gap: clamp(.9rem, 3vw, 2.2rem); font-size: .9rem; }
+nav a { text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+.hero { display: grid; grid-template-columns: 1.28fr 1fr; gap: clamp(2rem, 6vw, 6.5rem); align-items: center; padding-block: 5.5rem; }
+.eyebrow { color: var(--green); text-transform: uppercase; letter-spacing: .12em; font-size: .71rem; font-weight: 750; margin: 0 0 1rem; }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -.045em; line-height: 1.04; }
+h1 { font-size: clamp(3.2rem, 6vw, 5.8rem); margin-bottom: 1.3rem; }
+h1 em { color: var(--green); font-weight: 400; }
+h2 { font-size: clamp(2.4rem, 4vw, 3.5rem); margin-bottom: 1.05rem; }
+h3 { line-height: 1.3; }
+.lede { color: var(--muted); max-width: 49ch; font-size: 1.06rem; margin-bottom: 1.6rem; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1.1rem; }
+.button { display: inline-flex; align-items: center; gap: .8rem; background: var(--green); color: white; padding: .72rem 1rem; border-radius: .35rem; text-decoration: none; font-weight: 700; font-size: .89rem; }
+.button:hover { background: #103528; }
+.text-link { font-size: .89rem; font-weight: 700; }
+.visual { min-height: 352px; position: relative; display: grid; place-items: center; border: 1px solid #d4decd; border-radius: .6rem; background-color: #e6ecdf; background-image: radial-gradient(#b6c5b1 1px, transparent 1px); background-size: 17px 17px; overflow: hidden; }
+.sheet { width: min(62%, 260px); height: 234px; position: absolute; border: 1px solid #859e8a; border-radius: .38rem; }
+.sheet-back { background: #a9bfa9; transform: translate(24px, -6px) rotate(12deg); }
+.sheet-middle { background: #d0dfcc; transform: translate(-19px, 10px) rotate(-11deg); }
+.sheet-front { background: var(--cream); padding: .95rem 1.15rem; transform: rotate(-2deg); box-shadow: 0 10px 25px #254e361c; }
+.sheet-head, .sheet-check { display: flex; align-items: center; gap: .55rem; }
+.sheet-head { justify-content: space-between; text-transform: uppercase; font-weight: 750; font-size: .67rem; letter-spacing: .09em; }
+.sheet-lines { margin-block: .9rem 1.1rem; display: grid; gap: .37rem; }
+.sheet-lines i { height: 4px; background: #d8dfd1; border-radius: 5px; }
+.sheet-lines i:nth-child(2) { width: 88%; }
+.sheet-lines i:nth-child(3) { width: 58%; }
+.sheet-check { border-top: 1px solid #d5dfd2; padding-block: .47rem; font-size: .78rem; font-weight: 700; color: var(--green); }
+.sheet-check span { font-size: .64rem; font-weight: 600; }
+.framework { background: #edf0e7; border-block: 1px solid var(--line); padding-block: 3.6rem; }
+.layers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.7rem; }
+.layers article, .case { border: 1px solid var(--line); background: var(--cream); border-radius: .55rem; padding: 1.35rem; min-width: 0; }
+.layers h3 { margin: .55rem 0; font-size: 1.12rem; }
+.index { font-size: .76rem; letter-spacing: .1em; color: var(--green); font-weight: 750; }
+.layers p, .scenario, .section-head p, .resources p { color: var(--muted); font-size: .95rem; }
+.layers p:last-child, .resource-list p { margin-bottom: 0; }
+.layers .question { font-weight: 700; color: var(--ink); margin-bottom: .55rem; }
+.practice, .resources { padding-block: 4rem; }
+.section-head { margin-bottom: 1.55rem; }
+.cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+.case h3 { margin-bottom: .65rem; font-size: 1.3rem; }
+.case .eyebrow { margin-bottom: .65rem; }
+blockquote { background: var(--soft); border-left: 3px solid #63836c; padding: .8rem 1rem; margin: 0 0 1.1rem; }
+blockquote span { display: block; margin-bottom: .3rem; font-size: .72rem; font-weight: 750; text-transform: uppercase; letter-spacing: .08em; }
+code { overflow-wrap: anywhere; }
+summary { cursor: pointer; color: var(--green); font-weight: 750; }
+details ol { padding-left: 1.3rem; }
+details li { margin-bottom: .75rem; }
+.decision { background: var(--soft); padding: .75rem .9rem; border-radius: .3rem; }
+.resources { border-top: 1px solid var(--line); background: #edf0e7; }
+.resources-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 2rem; }
+.resource-list { list-style: none; padding: 0; margin: 0; }
+.resource-list li { border-bottom: 1px solid #cbd4c7; padding: .8rem 0; }
+.resource-list li:first-child { padding-top: 0; }
+.resource-list a { font-weight: 750; }
+.resource-list a span { white-space: nowrap; }
+footer { border-top: 1px solid var(--line); font-size: .84rem; color: var(--muted); }
+@media (max-width: 900px) {
+  .wrap { width: calc(100% - 3rem); }
+  .hero { gap: 2rem; padding-block: 4rem; }
+  .visual { min-height: 300px; }
+}
+@media (max-width: 700px) {
+  .top-inner { align-items: flex-start; flex-direction: column; gap: .55rem; padding-block: .85rem; }
+  .wrap { width: calc(100% - 2rem); }
+  .hero { padding-block: 3rem; }
+  .hero, .layers, .cases, .resources-grid { grid-template-columns: 1fr; }
+  .visual { min-height: 280px; }
+  .framework, .practice, .resources { padding-block: 2.7rem; }
+  .resources-grid { gap: 1rem; }
+  .footer-inner { flex-wrap: wrap; padding-block: 1rem; }
+}
+.popup { margin-top: 2.6rem; padding: clamp(1.15rem, 4vw, 2.8rem); border: 1px solid #cad7c8; border-radius: .6rem; background: #e9efe3; }
+.popup h3 { margin-bottom: .75rem; font: 400 clamp(2.25rem, 4vw, 3.3rem)/1.06 var(--serif); letter-spacing: -.04em; }
+.popup-intro { max-width: 70ch; margin-bottom: 1.5rem; }
+.popup-start { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.popup-start > div { display: flex; flex-direction: column; }
+.popup h4 { margin: 0 0 .4rem; font-size: 1rem; }
+.popup-prompt, .popup-sample { flex: 1; margin: 0; padding: .8rem 1rem; border-radius: .35rem; background: var(--cream); }
+.popup-sample p { margin-bottom: .55rem; }
+.popup-sample code { display: inline-block; }
+.popup-steps { padding-left: 1.45rem; margin: 1.5rem 0 0; }
+.popup-steps > li { padding: 1rem 0 1rem .35rem; border-top: 1px solid #c4d2c2; }
+.popup-steps > li::marker { font-weight: 750; color: var(--green); }
+.popup-steps p { margin-bottom: .45rem; }
+.popup-links { display: flex; flex-wrap: wrap; gap: .3rem .9rem; margin: 0; padding: 0; list-style: none; font-size: .91rem; font-weight: 700; }
+.popup-extra { margin-top: .65rem; font-size: .91rem; }
+.popup-exit { font-weight: 700; }
+.popup-debrief { border-top: 1px solid #c4d2c2; padding-top: 1rem; }
+.popup-debrief p { margin: .75rem 0 0; }
+@media (max-width: 700px) {
+  .popup-start { grid-template-columns: 1fr; }
+  nav { flex-wrap: wrap; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="#main"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span> AI Evaluation Field Guide</a>
+    <nav aria-label="Main navigation"><a href="#framework">Framework</a><a href="#practice">Practice</a><a href="#popup">Campus pop-up</a><a href="#resources">Resources</a></nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero wrap" aria-labelledby="title">
+    <div class="hero-copy">
+      <p class="eyebrow">Layered AI Evaluation Framework · 3.0</p>
+      <h1 id="title">Check AI output<br>before you <em>use it.</em></h1>
+      <p class="lede">Check what the AI says, test it against evidence, and decide whether it fits your purpose. Start with one claim, citation, or search strategy you plan to use.</p>
+      <div class="actions"><a class="button" href="#practice">Try a worked example <span aria-hidden="true">↘</span></a><a class="text-link" href="#framework">Learn the three checks</a></div>
+    </div>
+    <div class="visual" aria-hidden="true">
+      <div class="sheet sheet-back"></div><div class="sheet sheet-middle"></div>
+      <div class="sheet sheet-front">
+        <div class="sheet-head"><span>AI output</span><span>↗</span></div>
+        <div class="sheet-lines"><i></i><i></i><i></i></div>
+        <div class="sheet-check"><span>01</span> Inspect the output</div>
+        <div class="sheet-check"><span>02</span> Test against evidence</div>
+        <div class="sheet-check"><span>03</span> Decide how to use it</div>
+      </div>
+    </div>
+  </section>
+  <section class="framework" id="framework" aria-labelledby="framework-title">
+    <div class="wrap">
+      <h2 id="framework-title">The three checks</h2>
+      <div class="layers">
+        <article><span class="index" aria-hidden="true">01</span><h3>Source-claim integrity</h3><p class="question">What does it say, and what does it point to?</p><p>Pick the claim you might use. If it cites a source, check that the source exists, that it is the one intended, and that it supports the wording. For a search strategy, identify which terms are required, which are alternatives, and which parts of your question appear.</p></article>
+        <article><span class="index" aria-hidden="true">02</span><h3>Independent validation</h3><p class="question">What does the evidence actually support?</p><p>Read the original table or study, compare it with separate evidence, or rerun a search after changing one term. If sources agree, check whether they use the same underlying data. Note what the check confirms, changes, or leaves open.</p></article>
+        <article><span class="index" aria-hidden="true">03</span><h3>Context and fit</h3><p class="question">Does it work for my purpose?</p><p>Consider your audience and what the output leaves out. Would a missing group, perspective, or type of study change your conclusion? Try reframing the prompt if it steers the answer. Decide what to keep, revise, set aside, or investigate further.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="wrap practice" id="practice" aria-labelledby="practice-title">
+    <div class="section-head"><h2 id="practice-title">Practice on an AI answer</h2><p>Try each check yourself, then open the walkthrough.</p></div>
+    <div class="cases">
+      <article class="case">
+        <p class="eyebrow">Public health · Check a statistic</p>
+        <h3>How common was vaping among U.S. middle and high school students?</h3>
+        <p class="scenario">You’re writing a short item for the campus newspaper.</p>
+        <blockquote><span>Sample AI answer</span>“In 2024, 5.9% of U.S. middle and high school students vaped daily, according to the National Youth Tobacco Survey.”</blockquote>
+        <details><summary>Open the walkthrough</summary>
+          <ol><li><strong>Source-claim integrity.</strong> Highlight “5.9%” and “daily.” The answer names a survey and year. Find the report and check the label on the row that contains 5.9%.</li>
+          <li><strong>Independent validation.</strong> Read the report’s table and methods directly. The 5.9% estimate refers to use on at least one day in the previous 30 days. Check the denominator before interpreting the separate daily-use row.</li>
+          <li><strong>Context and fit.</strong> For a campus news story, specify that this is a 2024 national estimate for middle and high school students. If the story needs the latest estimate, look for a newer release. If it needs a campus estimate, find campus data.</li></ol>
+          <p class="decision"><strong>Revise.</strong> In the 2024 National Youth Tobacco Survey, 5.9% of U.S. middle and high school students reported using e-cigarettes in the previous 30 days.</p>
+          <a href="https://www.cdc.gov/mmwr/volumes/73/wr/mm7335a3.htm">Read the CDC survey report ↗</a>
+        </details>
+      </article>
+      <article class="case">
+        <p class="eyebrow">Literature search · Check a query</p>
+        <h3>How should I search for research on sleep and college students?</h3>
+        <p class="scenario">You’re gathering sources for a course paper.</p>
+        <blockquote><span>Sample AI answer</span><code>sleep AND "college students" AND "academic performance"</code></blockquote>
+        <details><summary>Open the walkthrough</summary>
+          <ol><li><strong>Source-claim integrity.</strong> Translate the query. It requires a sleep term, the phrase “college students,” and the phrase “academic performance.” Your original question names two concepts. Which one did the AI add?</li>
+          <li><strong>Independent validation.</strong> Run both versions in PubMed, removing only the academic performance clause in the second. Check Search Details to see how PubMed interpreted each query. Compare a sample of titles and see whether both versions retrieve a paper you already know is relevant.</li>
+          <li><strong>Context and fit.</strong> For a paper on sleep habits, check whether the extra clause excludes relevant work on sleep duration or schedules. If your question is specifically about grades, a performance clause may be appropriate. Consider whether education databases would also help.</li></ol>
+          <p class="decision"><strong>Revise and retest.</strong> Start with <code>sleep AND "college students"</code> and use the papers you find to identify terms such as “undergraduates.”</p>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/help/">Check PubMed’s search guide ↗</a>
+        </details>
+      </article>
+    </div>
+  <section class="popup" id="popup" aria-labelledby="popup-title">
+    <p class="eyebrow">Campus pop-up · 5–7 minutes</p>
+    <h3 id="popup-title">Can you improve an AI search?</h3>
+    <p class="popup-intro">Start with “Is nicotine the same as caffeine?” Pick one comparison you can look up. Here, we’ll ask <strong>how nicotine and caffeine affect heart rate in adults.</strong></p>
+
+    <div class="popup-start">
+      <div>
+        <h4>Ask AI for a starting point</h4>
+        <blockquote class="popup-prompt">I’m looking for research on how nicotine and caffeine affect heart rate in adults. Recommend two databases and explain what each covers and how I can access it. Give me one short search string for each database and explain which terms are required.</blockquote>
+      </div>
+      <div>
+        <h4>Or use this sample AI answer</h4>
+        <div class="popup-sample">
+          <p>“Start with PubMed for biomedical studies. Try APA PsycInfo for behavioral research. In PubMed, use this search to find papers on heart rate.”</p>
+          <code>(nicotine OR caffeine) AND "heart rate"</code>
+        </div>
+      </div>
+    </div>
+
+    <ol class="popup-steps">
+      <li>
+        <h4>Source-claim integrity</h4>
+        <p>Look up the suggested databases. Can you open them? What subjects and types of material do they cover? Then read the query aloud. Does it require both substances to appear, or is either one enough? Where does it specify adults?</p>
+        <ul class="popup-links" aria-label="Database descriptions and access">
+          <li><a href="https://pubmed.ncbi.nlm.nih.gov/about/">About PubMed</a></li>
+          <li><a href="https://www.apa.org/support/psycinfo.html">About APA PsycInfo</a></li>
+          <li><a href="https://libguides.rice.edu/az/databases">Fondren Databases A–Z</a></li>
+        </ul>
+      </li>
+      <li>
+        <h4>Independent validation</h4>
+        <p>Run the sample search in PubMed. Change just one thing: switch the <code>OR</code> to <code>AND</code> between the two substances. Scan the first three titles in each search. Which set gives you more papers that discuss both substances? If a title is unclear, open its abstract.</p>
+        <ul class="popup-links" aria-label="Run the searches in PubMed">
+          <li><a href="https://pubmed.ncbi.nlm.nih.gov/?term=%28nicotine+OR+caffeine%29+AND+%22heart+rate%22">Run the original search</a></li>
+          <li><a href="https://pubmed.ncbi.nlm.nih.gov/?term=%28nicotine+AND+caffeine%29+AND+%22heart+rate%22">Run the revised search</a></li>
+        </ul>
+        <p class="popup-extra">Have another minute? Look for <a href="https://pubmed.ncbi.nlm.nih.gov/17555378/">this known paper</a> in each result set, or use <a href="https://pubmed.ncbi.nlm.nih.gov/help/#viewing-the-search-details">Search Details</a> to see how PubMed translated the queries.</p>
+      </li>
+      <li>
+        <h4>Context and fit</h4>
+        <p>Open one promising abstract. Does it study adults? Does it compare the substances, study them together, or simply mention both? Decide which database and query you’d use next, and tell the facilitator what you’d still need to check.</p>
+        <p class="popup-exit">“I’d start with ___ because ___. My next check would be ___.”</p>
+      </li>
+    </ol>
+
+    <details class="popup-debrief">
+      <summary>Reveal the debrief</summary>
+      <p>PubMed is a reasonable starting point for a biomedical question about heart rate. APA PsycInfo is worth exploring if your question shifts toward behavior, such as why people use the substances together. Use Fondren’s listing to check access and which search interface you’ll be using.</p>
+      <p><code>OR</code> lets either substance satisfy that part of the query. <code>AND</code> requires both search concepts. The revised query still leaves you to check whether a study includes adults, measures heart rate, and compares the substances in a way that answers your question. The known paper gives you a useful retrieval check because it examines how caffeine influences nicotine’s effects in a specific group.</p>
+    </details>
+  </section>
+  </section>
+  <section class="resources" id="resources" aria-labelledby="resources-title">
+    <div class="wrap resources-grid">
+      <div><h2 id="resources-title">Keep these handy</h2><p>Pick a resource based on what you need to check.</p></div>
+      <ul class="resource-list">
+        <li><a href="https://search.crossref.org/">Crossref Metadata Search <span aria-hidden="true">↗</span></a><p>Look up a citation by title, author, or DOI. Then open the work to check what it supports.</p></li>
+        <li><a href="https://cor.inquirygroup.org/">Civic Online Reasoning <span aria-hidden="true">↗</span></a><p>Practice lateral reading by leaving a page to see what other sources say about it.</p></li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/help/">PubMed User Guide <span aria-hidden="true">↗</span></a><p>Check Boolean operators, field tags, and how PubMed translated your query.</p></li>
+        <li><a href="https://guides.loc.gov/chronicling-america/frequently-asked-questions">Library of Congress · Chronicling America <span aria-hidden="true">↗</span></a><p>Learn how newspaper search uses machine-read text. Verify a quotation against the scanned page.</p></li>
+        <li><a href="https://www.ala.org/acrl/standards/ilframework">ACRL Framework for Information Literacy <span aria-hidden="true">↗</span></a><p>Explore how authority depends on context and how researchers refine searches as they learn.</p></li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap footer-inner"><span>Layered AI Evaluation Framework · 3.0</span><a href="#main">Back to top ↑</a></div></footer>
+</body>
+</html>
